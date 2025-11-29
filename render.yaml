@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: llm-quiz-agent
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: EMAIL
+        sync: false
+      - key: SECRET
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+    healthCheckPath: /health
+    autoDeploy: true
+
+
